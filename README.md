@@ -1,10 +1,11 @@
 # PosibleSaasWeb
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.1.
+The Node.js version is 22.12.0
 
 ## Development server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+[Consulta la guía de Docker en el archivo `DOCKER-README.md`](DOCKER-README.md) para instrucciones sobre cómo ejecutar el proyecto en un contenedor Docker.
 
 ## Code scaffolding
 

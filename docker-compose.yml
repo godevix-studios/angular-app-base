@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # Servicio para desarrollo
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: angular-app-dev
+    ports:
+      - "4200:4200"
+    volumes:
+      # Montar el directorio del proyecto para desarrollo
+      - .:/app
+      # Excluir node_modules del host
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    networks:
+      - angular-network
+    profiles:
+      - dev
+
+  # Servicio para producción
+  app-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: angular-app-prod
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - angular-network
+    profiles:
+      - prod
+
+networks:
+  angular-network:
+    driver: bridge

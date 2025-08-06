@@ -6,7 +6,13 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "docker:dev": "docker-compose --profile dev up --build",
+    "docker:prod": "docker-compose --profile prod up --build",
+    "docker:build:dev": "docker build -f Dockerfile.dev -t angular-app:dev .",
+    "docker:build:prod": "docker build -f Dockerfile.prod -t angular-app:prod .",
+    "docker:stop": "docker-compose --profile dev --profile prod down",
+    "docker:clean": "docker-compose --profile dev --profile prod down --rmi all --volumes --remove-orphans"
   },
   "private": true,
   "dependencies": {
